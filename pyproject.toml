@@ -44,6 +44,8 @@ fit = [
   "accelerate>=0.34",
 ]
 tracking = ["mlflow-skinny>=2.14"]
+# Compare versions of your own LangChain chains (tunely.integrations.langchain)
+langchain = ["langchain-core>=0.3"]
 # In-notebook control panel (tunely.notebook.panel); preinstalled in Colab
 notebook = ["ipywidgets>=8"]
 # Open models on this machine for RAG generation (vLLM is used too when installed on a GPU machine)
@@ -51,7 +53,7 @@ local = ["torch>=2.3", "transformers>=4.46", "accelerate>=0.34"]
 multigpu = ["ray[default]>=2.30"]
 docs = ["mkdocs>=1.6", "mkdocs-material>=9.5"]
 dev = ["pytest>=8", "ruff>=0.5", "ipywidgets>=8"]
-all = ["tunely[rag,fit,tracking,multigpu,notebook,local]"]
+all = ["tunely[rag,fit,tracking,multigpu,notebook,local,langchain]"]
 
 [project.scripts]
 tunely = "tunely.cli:app"

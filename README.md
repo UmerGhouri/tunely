@@ -48,6 +48,7 @@ and steer in the dashboard. In a notebook, start a run with `background=True` an
 |---|---|
 | **Multi-config spec** | `GridSearch` / `RandomSearch` over nested dicts. Hundreds of configs take a few lines. |
 | **RAG evals** (`run_evals`) | Chunking (LangChain splitters), BM25 + FAISS dense + hybrid fusion, cross-encoder rerankers, any LLM through LiteLLM or an open model on your own GPU (`local/<model>`, vLLM or Transformers), LLM-as-judge. Retrieval metrics (nDCG, recall, MRR) come from the answer key; add your own prompt and scores with `prompt_fn` / `metric_fn`. |
+| **Your LangChain app** (`run_langchain`) | Keep your chain or agent; Tunely builds every version from a config, compares them on your questions, captures retrieved documents through callbacks, and meters every LLM call against your spend limit before it is sent. |
 | **Fine-tuning** (`run_fit`) | SFT, DPO and GRPO with LoRA through Hugging Face TRL + PEFT. |
 | **Hyperparallel engine** | The data is split into chunks, and every config runs chunk 1 before any config runs chunk 2. On a GPU, configs take turns: one base model stays loaded, each config has its own LoRA adapter inside it, and optimizer state follows each run. With several GPUs, Ray runs one worker per GPU. |
 | **Shared work** | Chunking, indexes, embedding and reranker models, base models and tokenizers are built once per experiment and reused by every config that needs them. Reuse is counted and shown. |
@@ -73,8 +74,9 @@ cut at the deadline. Models without a known price are refused under a spend limi
 | [03 DPO](notebooks/03_dpo.ipynb) | Preference tuning, warm start from SFT |
 | [04 GRPO on GSM8K](notebooks/04_grpo_gsm8k.ipynb) | RL with verifiable rewards on maths problems |
 | [05 Local model on a GPU](notebooks/05_local_model_gpu.ipynb) | RAG with Qwen2.5-0.5B on the Colab GPU, own prompt and metric, $0 |
+| [06 Your LangChain app](notebooks/06_langchain.ipynb) | 16 versions of a LangChain RAG chain on FiQA, live panel, spend limit |
 
-`tunely init` copies all five into a local folder.
+`tunely init` copies all six into a local folder.
 
 ## Speed
 

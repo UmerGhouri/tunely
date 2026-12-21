@@ -1,4 +1,4 @@
-"""Generate the five Colab tutorials. Edit here, then: python notebooks/build_notebooks.py"""
+"""Generate the six Colab tutorials. Edit here, then: python notebooks/build_notebooks.py"""
 
 from __future__ import annotations
 
@@ -456,11 +456,181 @@ for entry in results.audit_log():
 """),
 ]
 
+# --------------------------------------------------------------------------- LangChain
+
+lc = [
+    md(f"""
+# Tunely tutorial 6 — compare versions of your own LangChain app
+
+{badge("06_langchain.ipynb")}
+
+You built a RAG chain with LangChain. Which chunk size, how many passages, which prompt and which model
+should it use? Instead of rebuilding it inside another tool, hand Tunely a function that **builds your
+chain from a config**. Tunely runs every version side by side on chunks of your questions, scores them
+with ranges, lets you steer from a live panel, and keeps to your time and spend limits: every model call
+your chain makes is checked against the budget *before* it is sent.
+
+**Runtime:** CPU is enough. **Cost:** with an Anthropic key, a few cents under the $1 limit below; without
+a key, $0 (an offline stand-in model answers).
+"""),
+    code(f"""
+!pip install -q "tunely[rag,langchain,notebook] @ git+{REPO}" langchain-anthropic
+"""),
+    code("""
+import os
+try:
+    from google.colab import userdata
+    os.environ["ANTHROPIC_API_KEY"] = userdata.get("ANTHROPIC_API_KEY")
+except Exception:
+    pass
+HAVE_KEY = bool(os.environ.get("ANTHROPIC_API_KEY"))
+print("Claude via LangChain" if HAVE_KEY else "no key: using the offline stand-in model")
+"""),
+    md("## Data — a sample of FiQA, turned into LangChain documents"),
+    code("""
+from langchain_core.documents import Document
+from tunely.rag import load_beir
+
+fiqa = load_beir("fiqa", max_queries=60, max_docs=1000)
+documents = [Document(page_content=d.text, metadata={"id": d.id}) for d in fiqa.corpus]
+fiqa
+"""),
+    md("""
+## Your app's building blocks
+This is ordinary LangChain code: a text splitter, an embedding model, a vector store, a prompt and a chat
+model. (The stand-in model only exists so the tutorial runs without a key; it answers with the first
+sentence of the context and reports token usage like a real model.)
+"""),
+    code("""
+from langchain_core.embeddings import Embeddings
+from langchain_core.language_models.chat_models import BaseChatModel
+from langchain_core.messages import AIMessage
+from langchain_core.outputs import ChatGeneration, ChatResult
+from langchain_core.vectorstores import InMemoryVectorStore
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from sentence_transformers import SentenceTransformer
+
+class MiniLM(Embeddings):
+    def __init__(self):
+        self.model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
+    def embed_documents(self, texts):
+        return self.model.encode(texts, batch_size=64, normalize_embeddings=True).tolist()
+    def embed_query(self, text):
+        return self.embed_documents([text])[0]
+
+class StandIn(BaseChatModel):
+    model: str = "stand-in"
+    max_tokens: int = 256
+    @property
+    def _llm_type(self):
+        return "stand-in"
+    def _generate(self, messages, stop=None, run_manager=None, **kw):
+        context = messages[0].content.split("Context:", 1)[-1].strip()
+        text = context.split(". ")[0][:400]
+        usage = {"input_tokens": sum(len(m.content.split()) for m in messages),
+                 "output_tokens": len(text.split()), "total_tokens": 0}
+        return ChatResult(generations=[ChatGeneration(message=AIMessage(content=text, usage_metadata=usage))])
+
+def make_vector_store(chunk_size, embeddings):
+    splitter = RecursiveCharacterTextSplitter(chunk_size=chunk_size, chunk_overlap=chunk_size // 8)
+    return InMemoryVectorStore.from_documents(splitter.split_documents(documents), embeddings)
+"""),
+    md("""
+## `build(config, shared)` — one version of your chain per config
+`shared(name, key, builder)` builds expensive pieces once: the embedding model once in total, and one
+vector store per chunk size, reused by every config with that chunk size.
+"""),
+    code("""
+from langchain_core.output_parsers import StrOutputParser
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.runnables import RunnableLambda, RunnablePassthrough
+
+PROMPTS = {
+    "plain":  "Answer the question using the context.\\n\\nContext:\\n{context}",
+    "strict": "Answer only from the context, in two sentences at most. "
+              "If the answer is not there, say you don't know.\\n\\nContext:\\n{context}",
+}
+
+def build(config, shared):
+    embeddings = shared("embedding_model", "all-MiniLM-L6-v2", MiniLM)
+    store = shared("vector_store", config["chunk_size"],
+                   lambda: make_vector_store(config["chunk_size"], embeddings))
+    retriever = store.as_retriever(search_kwargs={"k": config["top_k"]})
+    prompt = ChatPromptTemplate.from_messages([("system", PROMPTS[config["prompt"]]), ("human", "{question}")])
+    if config["model"] == "stand-in":
+        llm = StandIn()
+    else:
+        from langchain_anthropic import ChatAnthropic
+        llm = ChatAnthropic(model=config["model"], max_tokens=300)
+    to_text = RunnableLambda(lambda docs: "\\n\\n".join(d.page_content for d in docs))
+    return {"context": retriever | to_text, "question": RunnablePassthrough()} | prompt | llm | StrOutputParser()
+"""),
+    code("""
+from tunely import GridSearch
+
+MODELS = ["claude-haiku-5-5", "claude-sonnet-5-5"] if HAVE_KEY else ["stand-in"]
+configs = GridSearch({
+    "chunk_size": [256, 512],
+    "top_k": [3, 6],
+    "prompt": ["plain", "strict"],
+    "model": MODELS,
+})
+len(configs)
+"""),
+    md("""
+## Run — with a spend limit and the automation agent
+Prices are USD per 1M tokens, so the spend limit can be enforced. Goals are ranked: best retrieval first
+(`ndcg@10`, from FiQA's answer key), then answer overlap with the reference, then cost.
+"""),
+    code("""
+from tunely import Experiment, Budget, AutoPilot, Goal
+
+exp = Experiment("fiqa-langchain")
+handle = exp.run_langchain(
+    configs, build, fiqa, num_chunks=4, concurrency=4, question_concurrency=4,
+    pricing={"claude-haiku-5-5": {"input": 0.10, "output": 0.50},
+             "claude-sonnet-5-5": {"input": 2.00, "output": 10.00},
+             "stand-in": {"input": 0.0, "output": 0.0}},
+    budget=Budget(max_cost_usd=1.0, max_minutes=20),
+    automation=AutoPilot([Goal("ndcg@10"), Goal("answer_f1"), Goal("cost_per_sample", "min")], min_chunks=2),
+    background=True,
+)
+"""),
+    PANEL_MD,
+    PANEL,
+    md("The first chunk includes loading the embedding model and building the two vector stores."),
+    code("""
+results = handle.wait()
+results.leaderboard(top=5)
+"""),
+    md("## Which setting mattered?"),
+    code("""
+df = results.to_pandas()
+settings = [c for c in df.columns if c.startswith("cfg.") and df[c].astype(str).nunique(dropna=False) > 1]
+scores = ["ndcg@10", "recall@5", "answer_f1", "llm_calls", "latency_s", "cost_per_sample"]
+df[["run_id", "status", *settings, *scores]]
+"""),
+    code("""
+print("spent:", f"${results.experiment['spent_usd']:.4f}", "of $1.00")
+for w in results.shared_work():
+    print(f"{w['stage']:<16} built {w['builds']}x, reused {w['hits']}x  {w['description'] or ''}")
+"""),
+    code("""
+for entry in results.audit_log():
+    print(f"{entry['actor']:>6} {entry['action']:<15} run={entry['run_id']}  {entry['reason']}")
+"""),
+    md("""
+**Use it on your app:** replace the building blocks with your own, put the settings you want to compare
+into the config, and pass your own questions as `[{"question": ..., "answer": ..., "relevant": [...]}]`.
+See the [LangChain guide](https://ayeshashafqat-netizen.github.io/tunely/langchain/).
+"""),
+]
+
 
 def main() -> None:
     for name, cells, gpu in (("01_rag_fiqa.ipynb", rag, False), ("02_sft.ipynb", sft, True),
                              ("03_dpo.ipynb", dpo, True), ("04_grpo_gsm8k.ipynb", grpo, True),
-                             ("05_local_model_gpu.ipynb", local, True)):
+                             ("05_local_model_gpu.ipynb", local, True), ("06_langchain.ipynb", lc, False)):
         (HERE / name).write_text(json.dumps(notebook(cells, gpu), indent=1), encoding="utf-8")
         print("wrote", name)
 

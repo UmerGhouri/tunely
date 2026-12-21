@@ -25,6 +25,7 @@ nav:
   - Quickstart: quickstart.md
   - Concepts: concepts.md
   - RAG experiments: rag.md
+  - LangChain apps: langchain.md
   - Fine-tuning: fine-tuning.md
   - Interactive Control: ic-ops.md
   - Automation agent: automation.md

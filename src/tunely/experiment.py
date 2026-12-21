@@ -277,6 +277,30 @@ class Experiment:
         return self.run(configs, worker=worker, data=dataset.queries, num_chunks=num_chunks,
                         concurrency=concurrency, kind="evals", **kwargs)
 
+    def run_langchain(self, configs, build, data, num_chunks: int = 4, concurrency: int = 4,
+                      question_concurrency: int = 8, input_key: str | None = None, input_fn=None,
+                      output_fn=None, pricing: dict | None = None, judge: dict | None = None, metric_fn=None,
+                      default_max_tokens: int = 4096, doc_id_key: str = "id", errors: str = "raise",
+                      **kwargs) -> Results | RunHandle:
+        """Compare versions of your own LangChain chain or agent.
+
+        ``build(config)`` or ``build(config, shared)`` returns a Runnable for one config; ``shared(stage,
+        key, builder)`` builds an expensive piece (a vector store, a model) once for every config that
+        asks for the same key. ``data`` is a ``RagDataset`` or a list of questions (strings, or dicts
+        with ``question`` and optional ``answer`` / ``relevant``). See ``tunely.integrations.langchain``.
+        """
+        from .integrations.langchain import LangChainWorker, to_queries
+
+        if "worker" in kwargs:
+            raise TypeError("run_langchain builds its own worker from build=; "
+                            "for a custom Worker call Experiment.run(configs, worker=..., data=...)")
+        worker = LangChainWorker(build, input_key=input_key, input_fn=input_fn, output_fn=output_fn,
+                                 pricing=pricing, judge=judge, metric_fn=metric_fn,
+                                 question_concurrency=question_concurrency, configs_in_parallel=concurrency,
+                                 default_max_tokens=default_max_tokens, doc_id_key=doc_id_key, errors=errors)
+        return self.run(configs, worker=worker, data=to_queries(data), num_chunks=num_chunks,
+                        concurrency=concurrency, kind="evals", **kwargs)
+
     def run_fit(self, configs, train_dataset, eval_dataset=None, num_chunks: int = 4, epochs: int = 1,
                 num_gpus: int | None = None, eval_fn=None, worker_options: dict | None = None,
                 **kwargs) -> Results | RunHandle:

@@ -5,7 +5,7 @@ pip install "tunely[rag,tracking] @ git+https://github.com/ayeshashafqat-netizen
 tunely start            # dashboard at http://localhost:8851 (add --detach to run in the background)
 tunely demo             # in a second terminal: a simulated sweep of 64 setups (from 162 options), no keys needed
 tunely doctor           # checks Python, extras, GPU, API keys (yes/no only) and the state folder
-tunely init             # copies the five tutorial notebooks into ./tunely_tutorials
+tunely init             # copies the six tutorial notebooks into ./tunely_tutorials
 ```
 
 ## In a notebook

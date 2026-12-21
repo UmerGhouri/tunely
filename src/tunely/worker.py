@@ -8,6 +8,7 @@ ranges), the money it spent, and how many samples it processed. Per-run state
 Built-in workers:
   * ``tunely.rag.RagWorker``      — RAG / context-engineering evals (CPU + API models)
   * ``tunely.fit.FitWorker``      — SFT / DPO / GRPO with LoRA (GPU)
+  * ``tunely.integrations.langchain.LangChainWorker`` — versions of your own LangChain app
   * ``tunely.simulated.SimulatedWorker`` — synthetic, for demos, tests and benchmarks
 """
 

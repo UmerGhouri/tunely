@@ -166,7 +166,7 @@ def demo(
 
 
 TUTORIALS = ["01_rag_fiqa.ipynb", "02_sft.ipynb", "03_dpo.ipynb", "04_grpo_gsm8k.ipynb",
-             "05_local_model_gpu.ipynb"]
+             "05_local_model_gpu.ipynb", "06_langchain.ipynb"]
 RAW = "https://raw.githubusercontent.com/ayeshashafqat-netizen/tunely/main/notebooks/"
 
 
@@ -210,7 +210,7 @@ def init(
         typer.echo(f"  copied  {dest / name}")
     for name in skipped:
         typer.echo(f"  kept    {dest / name} (exists; --force to overwrite)")
-    typer.echo("Next: `tunely start`, then open a notebook. 01 runs on CPU; 02-05 want a GPU.")
+    typer.echo("Next: `tunely start`, then open a notebook. 01 and 06 run on CPU; 02-05 want a GPU.")
 
 
 def _dist_version(*names: str) -> str | None:

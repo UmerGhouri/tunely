@@ -243,8 +243,9 @@ path = os.path.expanduser(f"~/.tunely/checkpoints/exp-{results.experiment_id}/ru
 tok = AutoTokenizer.from_pretrained(best["config"]["base_model"])
 model = PeftModel.from_pretrained(AutoModelForCausalLM.from_pretrained(best["config"]["base_model"]), path)
 msgs = [{"role": "user", "content": "Give me three tips for writing clear documentation."}]
-ids = tok.apply_chat_template(msgs, add_generation_prompt=True, return_tensors="pt")
-print(tok.decode(model.generate(ids, max_new_tokens=120)[0][ids.shape[1]:], skip_special_tokens=True))
+inputs = tok.apply_chat_template(msgs, add_generation_prompt=True, return_dict=True, return_tensors="pt")
+out = model.generate(**inputs, max_new_tokens=120)
+print(tok.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True))
 """),
 ]
 

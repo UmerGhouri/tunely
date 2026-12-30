@@ -1,9 +1,9 @@
 """Tunely — run hundreds of RAG and fine-tuning configs at once, steer them live, get the best one back."""
 
-from .agent import AutoPilot, Decision, Goal
-from .budget import Budget, BudgetExhausted
-from .experiment import Experiment, Results, RunHandle, make_chunks
-from .spec import (
+from .core.agent import AutoPilot, Decision, Goal
+from .core.budget import Budget, BudgetExhausted
+from .core.experiment import Experiment, Results, RunHandle, make_chunks
+from .core.spec import (
     Choice,
     ConfigSet,
     Fixed,
@@ -13,7 +13,7 @@ from .spec import (
     RandomSearch,
     Uniform,
 )
-from .worker import Chunk, ChunkResult, TaskCancelled, TaskContext, Worker
+from .core.worker import Chunk, ChunkResult, TaskCancelled, TaskContext, Worker
 
 __version__ = "0.1.0"
 

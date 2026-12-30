@@ -37,6 +37,6 @@ body:
     id: env
     attributes:
       label: Environment
-      description: Operating system, Python version, GPU (if any), and the extras you installed, e.g. "Windows 11, Python 3.12, no GPU, tunely[rag,tracking]"
+      description: Operating system, Python version, GPU (if any), and the extras you installed, e.g. "Windows 11, Python 3.12, no GPU, tunely-ai[rag,tracking]"
     validations:
       required: true

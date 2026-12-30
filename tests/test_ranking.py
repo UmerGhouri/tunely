@@ -1,5 +1,5 @@
-from tunely.agent import Goal
-from tunely.ranking import rank_runs
+from tunely.core.agent import Goal
+from tunely.core.ranking import rank_runs
 
 
 def run(i, acc, lo, hi, cost):

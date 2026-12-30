@@ -59,10 +59,10 @@ from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 from uuid import UUID
 
-from ..budget import BudgetExhausted
+from ..core.budget import BudgetExhausted
+from ..core.worker import ChunkResult, TaskCancelled, TaskContext, Worker
 from ..rag.data import Query, RagDataset
 from ..rag.scoring import JUDGE_PROMPT, mrr_at, ndcg_at, recall_at, token_f1
-from ..worker import ChunkResult, TaskCancelled, TaskContext, Worker
 
 log = logging.getLogger("tunely")
 

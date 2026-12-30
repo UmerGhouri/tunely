@@ -19,13 +19,13 @@ The REST API behind it is documented at `/docs` (OpenAPI).
 
 ## MLflow
 
-When `mlflow` is installed (`tunely[tracking]`), Tunely mirrors everything to it:
+When `mlflow` is installed (`tunely-ai[tracking]`), Tunely mirrors everything to it:
 
 - every experiment becomes an MLflow experiment;
 - every run becomes an MLflow run, with the flattened config as params;
 - every running estimate (mean, `_lo`, `_hi`) becomes a metric, with `step` set to the chunk number.
 
-`tunely[tracking]` installs `mlflow-skinny`, which records runs but has no web UI. To browse them, install
+`tunely-ai[tracking]` installs `mlflow-skinny`, which records runs but has no web UI. To browse them, install
 the full package and point it at Tunely's folder. MLflow 3.x needs `MLFLOW_ALLOW_FILE_STORE=true` to open a
 folder store:
 

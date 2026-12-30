@@ -11,8 +11,8 @@ import logging
 import threading
 from typing import Any
 
-from . import settings
-from .spec import flatten
+from .. import settings
+from ..core.spec import flatten
 
 log = logging.getLogger("tunely")
 
@@ -67,8 +67,9 @@ class MlflowTracker(Tracker):
         if not mlrun:
             return
         try:
-            from mlflow.entities import Metric
             import time
+
+            from mlflow.entities import Metric
 
             ts = int(time.time() * 1000)
             metrics = []
@@ -113,7 +114,7 @@ def make_tracker(tracking: Any) -> Tracker:
         return MlflowTracker(None if tracking in (True, "mlflow", "auto") else str(tracking))
     except ImportError:
         if tracking not in ("auto",):
-            log.info("mlflow is not installed; tracking disabled (pip install 'tunely[tracking]')")
+            log.info("mlflow is not installed; tracking disabled (pip install 'tunely-ai[tracking]')")
         return Tracker()
     except Exception as exc:  # tracking must never break an experiment
         log.warning("MLflow tracking disabled: %s", exc)

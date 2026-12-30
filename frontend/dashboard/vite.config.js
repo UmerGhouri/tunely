@@ -5,7 +5,7 @@ export default defineConfig({
   plugins: [react()],
   base: "/",
   build: {
-    outDir: "../src/tunely/server/static",
+    outDir: "../../src/tunely/server/static",
     emptyOutDir: true,
   },
   server: {

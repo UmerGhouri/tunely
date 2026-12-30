@@ -32,3 +32,5 @@ nav:
   - Dashboard & tracking: dashboard.md
   - Custom workers: custom-workers.md
   - Benchmark: benchmark.md
+  - Developer guide: development.md
+  - Releasing: releasing.md

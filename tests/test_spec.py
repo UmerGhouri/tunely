@@ -1,7 +1,7 @@
 import pytest
 
 from tunely import Choice, Fixed, GridSearch, IntUniform, LogUniform, RandomSearch
-from tunely.spec import config_hash, flatten, merge
+from tunely.core.spec import config_hash, flatten, merge
 
 
 def test_grid_product_nested():

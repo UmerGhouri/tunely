@@ -15,8 +15,8 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Iterator
 
-from . import settings
-from .metrics import MetricStats, RunStats
+from .. import settings
+from ..core.metrics import MetricStats, RunStats
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS experiments (

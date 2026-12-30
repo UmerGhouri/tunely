@@ -1,6 +1,6 @@
 import pytest
 
-from tunely.store import Store
+from tunely.storage.store import Store
 
 
 @pytest.fixture

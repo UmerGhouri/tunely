@@ -1,7 +1,7 @@
 # Quickstart
 
 ```bash
-pip install "tunely[rag,tracking] @ git+https://github.com/ayeshashafqat-netizen/tunely"
+pip install "tunely-ai[rag,tracking] @ git+https://github.com/ayeshashafqat-netizen/tunely"
 tunely start            # dashboard at http://localhost:8851 (add --detach to run in the background)
 tunely demo             # in a second terminal: a simulated sweep of 64 setups (from 162 options), no keys needed
 tunely doctor           # checks Python, extras, GPU, API keys (yes/no only) and the state folder
@@ -19,7 +19,7 @@ panel = tn.panel(exp)      # live leaderboard + Stop / Resume / Clone / Delete, 
 results = handle.wait()
 ```
 
-The panel is drawn with notebook widgets (`pip install "tunely[notebook]"`; preinstalled in Colab), so it
+The panel is drawn with notebook widgets (`pip install "tunely-ai[notebook]"`; preinstalled in Colab), so it
 works in Colab and Jupyter without serving a web page. The run has to be in the background so the notebook
 can handle button clicks while it runs. On your own machine, `tn.dashboard()` starts the server inside the
 kernel and shows the full web dashboard inline.

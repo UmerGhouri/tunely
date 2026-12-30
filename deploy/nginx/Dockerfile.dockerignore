@@ -1,0 +1,11 @@
+# Docker reads this file for builds that use deploy/nginx/Dockerfile: only the website and nginx config are needed.
+*
+!deploy/nginx/default.conf
+!deploy/nginx/40-dashboard-auth.sh
+!frontend/website/**
+# Never ship local secrets or Vercel files with the website
+frontend/website/.env*
+frontend/website/.vercel
+frontend/website/.vercelignore
+frontend/website/.gitignore
+frontend/website/vercel.json

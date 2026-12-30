@@ -1,7 +1,7 @@
 import math
 import random
 
-from tunely.metrics import MetricStats, RunStats
+from tunely.core.metrics import MetricStats, RunStats
 
 
 def test_binary_uses_wilson_and_contains_mean():
@@ -34,7 +34,9 @@ def test_finite_population_correction_collapses_at_full_pass():
 
 def test_merge_equals_add():
     a, b, c = MetricStats(), MetricStats(), MetricStats()
-    a.add([1.0, 2.0]); b.add([3.0]); c.add([1.0, 2.0, 3.0])
+    a.add([1.0, 2.0])
+    b.add([3.0])
+    c.add([1.0, 2.0, 3.0])
     a.merge(b)
     assert a.estimate() == c.estimate()
 

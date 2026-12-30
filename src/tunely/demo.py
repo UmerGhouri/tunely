@@ -8,7 +8,7 @@ agent's decisions in the audit log.
 from __future__ import annotations
 
 from . import AutoPilot, Budget, Experiment, Goal, RandomSearch
-from .simulated import SimulatedWorker
+from .runtime.simulated import SimulatedWorker
 
 MODELS = {"small-llm": (0.00002, 350.0, 0.00), "medium-llm": (0.00012, 650.0, 0.05),
           "large-llm": (0.0006, 1400.0, 0.09)}

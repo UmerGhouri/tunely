@@ -49,7 +49,7 @@ BEIR = {"fiqa": "BeIR/fiqa", "scifact": "BeIR/scifact", "nfcorpus": "BeIR/nfcorp
 
 def load_beir(name: str, split: str = "test", max_queries: int | None = 200, max_docs: int | None = 5000,
               seed: int = 0, answer_from_relevant: bool = True) -> RagDataset:
-    """Load a BEIR dataset from the Hugging Face Hub (``pip install 'tunely[rag]'``)."""
+    """Load a BEIR dataset from the Hugging Face Hub (``pip install 'tunely-ai[rag]'``)."""
     from datasets import load_dataset
 
     repo = BEIR.get(name, name)

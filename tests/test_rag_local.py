@@ -88,7 +88,8 @@ def test_backend_choice(monkeypatch):
         local_mod.pick_backend("tpu")
     assert local_mod.is_local("local/Qwen/Qwen2.5-0.5B-Instruct")
     assert local_mod.model_id("local/Qwen/Qwen2.5-0.5B-Instruct") == "Qwen/Qwen2.5-0.5B-Instruct"
-    assert local_mod.load_key({"model": "local/m", "max_tokens": 5, "dtype": "half"}) == {"model": "local/m", "dtype": "half"}
+    key = local_mod.load_key({"model": "local/m", "max_tokens": 5, "dtype": "half"})
+    assert key == {"model": "local/m", "dtype": "half"}
 
 
 def test_run_fit_passes_worker_options(monkeypatch, store):

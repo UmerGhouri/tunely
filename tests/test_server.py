@@ -3,8 +3,8 @@ import time
 from fastapi.testclient import TestClient
 
 from tunely import AutoPilot, Experiment, Goal, GridSearch
+from tunely.runtime.simulated import SimulatedWorker
 from tunely.server import create_app
-from tunely.simulated import SimulatedWorker
 
 
 def test_api_reads_state_and_steers_a_live_experiment(store):

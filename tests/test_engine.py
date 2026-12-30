@@ -4,7 +4,7 @@ import time
 import pytest
 
 from tunely import AutoPilot, Budget, ChunkResult, ConfigSet, Experiment, Goal, GridSearch, Worker
-from tunely.simulated import SimulatedWorker
+from tunely.runtime.simulated import SimulatedWorker
 
 
 def exp_(store, name="t"):

@@ -23,13 +23,13 @@ import threading
 import time
 from typing import Any, Iterable, Sequence
 
+from ..storage.store import Store
+from ..storage.tracking import make_tracker
 from .agent import AutoPilot, Goal
 from .budget import Budget
 from .engine import Engine, LocalPool, WorkerPool
 from .ranking import pareto_front, parse_goals, rank_runs
 from .spec import ConfigSet, as_config_set, flatten
-from .store import Store
-from .tracking import make_tracker
 from .worker import Worker
 
 
@@ -268,7 +268,7 @@ class Experiment:
         and ``metric_fn(query, passages, answer, config, retrieved_docs) -> {name: number}`` let
         you build the prompt and add scores yourself.
         """
-        from .rag import RagWorker
+        from ..rag import RagWorker
 
         if "worker" in kwargs:
             raise TypeError("run_evals builds its own RagWorker; pass metric_fn= / prompt_fn= here, "
@@ -289,7 +289,7 @@ class Experiment:
         asks for the same key. ``data`` is a ``RagDataset`` or a list of questions (strings, or dicts
         with ``question`` and optional ``answer`` / ``relevant``). See ``tunely.integrations.langchain``.
         """
-        from .integrations.langchain import LangChainWorker, to_queries
+        from ..integrations.langchain import LangChainWorker, to_queries
 
         if "worker" in kwargs:
             raise TypeError("run_langchain builds its own worker from build=; "
@@ -309,7 +309,7 @@ class Experiment:
         ``worker_options`` go to ``FitWorker``, e.g. ``{"max_models_on_gpu": 2, "offload_optimizer": True,
         "eval_every": 2, "grpo_eval_max_tokens": 160}``.
         """
-        from .fit import FitWorker
+        from ..fit import FitWorker
 
         if "worker" in kwargs:
             raise TypeError("run_fit builds its own FitWorker; pass its options as worker_options={...}")
@@ -326,7 +326,7 @@ class Experiment:
             except ImportError:
                 num_gpus = 0
         if num_gpus and num_gpus > 1:
-            from .distributed import RayPool
+            from ..runtime.distributed import RayPool
 
             pool = RayPool(factory, num_gpus=num_gpus)
             return self.run(configs, pool=pool, data=train_dataset, num_chunks=num_chunks, epochs=epochs,

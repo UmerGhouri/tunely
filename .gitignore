@@ -16,8 +16,8 @@ build/
 dist/
 
 # dashboard
-dashboard/node_modules/
-dashboard/dist/
+frontend/dashboard/node_modules/
+frontend/dashboard/dist/
 
 # docs build
 site/
@@ -25,9 +25,13 @@ site/
 # secrets and editor files
 .env
 .env.*
+!.env.example
 *.pem
 *.key
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
+
+# Vercel CLI link folder
+.vercel/

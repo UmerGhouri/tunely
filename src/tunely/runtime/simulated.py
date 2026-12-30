@@ -14,8 +14,8 @@ import threading
 import time
 from typing import Callable
 
-from .spec import config_hash
-from .worker import ChunkResult, TaskContext, Worker
+from ..core.spec import config_hash
+from ..core.worker import ChunkResult, TaskContext, Worker
 
 
 def default_quality(config: dict) -> float:

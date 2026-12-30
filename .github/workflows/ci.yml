@@ -12,9 +12,11 @@ jobs:
         with:
           node-version: "22"
       - name: Build dashboard
-        run: cd dashboard && npm ci && npm run build
+        run: cd frontend/dashboard && npm ci && npm run build
       - name: Install
         run: pip install -e ".[dev,tracking]" langchain-text-splitters
+      - name: Lint
+        run: ruff check src tests benchmarks
       - name: Test
         run: pytest
       - name: Benchmark smoke test

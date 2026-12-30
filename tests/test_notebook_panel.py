@@ -7,7 +7,7 @@ pytest.importorskip("ipywidgets")
 
 from tunely import Budget, Experiment, GridSearch
 from tunely.notebook import Panel, render_panel_html
-from tunely.simulated import SimulatedWorker
+from tunely.runtime.simulated import SimulatedWorker
 
 
 def test_panel_shows_live_runs_and_its_buttons_steer_the_experiment(store):

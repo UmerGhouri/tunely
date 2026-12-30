@@ -18,17 +18,17 @@ import time
 from concurrent.futures import Future
 from typing import Callable
 
-from .budget import Budget, BudgetGuard, TaskMeter
-from .cache import SharedCache
-from .engine import WorkerPool
-from .worker import TaskContext, Worker
+from ..core.budget import Budget, BudgetGuard, TaskMeter
+from ..core.cache import SharedCache
+from ..core.engine import WorkerPool
+from ..core.worker import TaskContext, Worker
 
 
 def _ray():
     try:
         import ray
     except ImportError as exc:  # pragma: no cover
-        raise ImportError("multi-GPU runs need Ray: pip install 'tunely[multigpu]'") from exc
+        raise ImportError("multi-GPU runs need Ray: pip install 'tunely-ai[multigpu]'") from exc
     return ray
 
 

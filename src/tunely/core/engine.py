@@ -11,7 +11,7 @@ dispatched unless the budget guard allows it.
 
 Workers run in a ``WorkerPool``: ``LocalPool`` runs tasks in threads on this
 machine (many at once for API-bound RAG, one at a time for a single GPU);
-``tunely.distributed.RayPool`` spreads runs over several GPUs.
+``tunely.runtime.distributed.RayPool`` spreads runs over several GPUs.
 """
 
 from __future__ import annotations
@@ -23,14 +23,14 @@ from concurrent.futures import ALL_COMPLETED, FIRST_COMPLETED, Future, ThreadPoo
 from dataclasses import dataclass, field
 from typing import Any, Sequence
 
+from ..storage.store import Store
+from ..storage.tracking import Tracker
 from . import spec as spec_mod
 from .agent import AutoPilot, Decision
 from .budget import Budget, BudgetExhausted, BudgetGuard, Reservation, TaskMeter
 from .cache import SharedCache
 from .metrics import aggregate_chunk_values
 from .ranking import rank_runs
-from .store import Store
-from .tracking import Tracker
 from .worker import Chunk, ChunkResult, TaskCancelled, TaskContext, Worker
 
 log = logging.getLogger("tunely")
@@ -40,7 +40,7 @@ log = logging.getLogger("tunely")
 
 
 class WorkerPool:
-    """Where tasks run. Subclasses: ``LocalPool``, ``tunely.distributed.RayPool``."""
+    """Where tasks run. Subclasses: ``LocalPool``, ``tunely.runtime.distributed.RayPool``."""
 
     capacity: int = 1
     name: str = "pool"

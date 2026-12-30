@@ -83,7 +83,7 @@ def _fmt_est(row: dict, metric: str) -> str:
 
 
 def _varying_keys(configs: list[dict]) -> list[str]:
-    from .spec import flatten
+    from .core.spec import flatten
 
     flat = [flatten(c) for c in configs]
     keys = sorted({k for f in flat for k in f})
@@ -122,7 +122,7 @@ def render_panel_html(results, top: int | None = 20) -> str:
     total = exp.get("num_chunks") or "?"
     for row in board:
         cfg = row["config"]
-        from .spec import flatten
+        from .core.spec import flatten
 
         flat = flatten(cfg)
         cells = [str(row["rank"]), f"#{row['run_id']}", html.escape(row["status"]), f"{row['chunks']}/{total}",
@@ -237,7 +237,8 @@ class Panel:
         try:
             overrides = json.loads(self.overrides.value) if self.overrides.value.strip() else {}
         except json.JSONDecodeError as exc:
-            self.message.value = f"<span style='color:#c2410c'>Clone changes must be JSON: {html.escape(str(exc))}</span>"
+            error = html.escape(str(exc))
+            self.message.value = f"<span style='color:#c2410c'>Clone changes must be JSON: {error}</span>"
             return
         self._report(self.exp.clone(rid, overrides, warm_start=self.warm.value))
 

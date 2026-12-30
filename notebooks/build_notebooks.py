@@ -64,7 +64,7 @@ the time and spend limits.
 **Runtime:** CPU is enough (a GPU makes embeddings faster). **Cost:** set by `Budget(max_cost_usd=...)`.
 """),
     code(f"""
-!pip install -q "tunely[rag,tracking] @ git+{REPO}"
+!pip install -q "tunely-ai[rag,tracking] @ git+{REPO}"
 """),
     md("""
 ## API key
@@ -182,7 +182,7 @@ results.to_pandas().head(10)
 # --------------------------------------------------------------------------- SFT
 
 SETUP_FIT = code(f"""
-!pip install -q "tunely[fit,tracking] @ git+{REPO}"
+!pip install -q "tunely-ai[fit,tracking] @ git+{REPO}"
 import torch; print(torch.cuda.get_device_name(0) if torch.cuda.is_available() else "no GPU — Runtime > Change runtime type > T4")
 """)
 
@@ -360,7 +360,7 @@ everywhere, slower).
 **Runtime:** Runtime → Change runtime type → **T4 GPU**. **Cost:** $0.
 """),
     code(f"""
-!pip install -q "tunely[rag,local,notebook] @ git+{REPO}"
+!pip install -q "tunely-ai[rag,local,notebook] @ git+{REPO}"
 # Optional, for much faster generation (takes a few minutes to install):
 # !pip install -q vllm
 """),
@@ -474,7 +474,7 @@ your chain makes is checked against the budget *before* it is sent.
 a key, $0 (an offline stand-in model answers).
 """),
     code(f"""
-!pip install -q "tunely[rag,langchain,notebook] @ git+{REPO}" langchain-anthropic
+!pip install -q "tunely-ai[rag,langchain,notebook] @ git+{REPO}" langchain-anthropic
 """),
     code("""
 import os

@@ -6,7 +6,7 @@ running estimates with ranges, Interactive Control, automation agent and hard ti
 the built-in RAG pipeline.
 
 ```bash
-pip install "tunely[langchain] @ git+https://github.com/ayeshashafqat-netizen/tunely"
+pip install "tunely-ai[langchain] @ git+https://github.com/ayeshashafqat-netizen/tunely"
 ```
 
 ## Example

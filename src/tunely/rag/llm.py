@@ -23,7 +23,7 @@ import threading
 import time
 from dataclasses import dataclass
 
-from ..budget import TaskMeter
+from ..core.budget import TaskMeter
 from .retrieval import tokenize
 
 

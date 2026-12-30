@@ -41,7 +41,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from typing import Callable
 
-from ..worker import ChunkResult, TaskContext, Worker
+from ..core.worker import ChunkResult, TaskContext, Worker
 from .chunking import split_documents
 from .data import Query, RagDataset
 from .llm import LLMClient

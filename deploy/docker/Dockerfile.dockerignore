@@ -1,0 +1,28 @@
+# Docker reads this file for builds that use deploy/docker/Dockerfile (paths are from the repo root).
+**/.git
+**/.venv
+**/venv
+**/node_modules
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+**/.ruff_cache
+.dev-home
+.github
+.vscode
+.idea
+**/.env
+**/.env.*
+**/*.db
+**/*.db-shm
+**/*.db-wal
+**/*.pem
+**/*.key
+deploy
+docs
+site
+tests
+benchmarks
+frontend/website
+# the committed dashboard build is replaced by a fresh one from the dashboard stage
+src/tunely/server/static

@@ -1,0 +1,50 @@
+# Publishes tunely-ai to PyPI when a GitHub release is published.
+# Uses PyPI trusted publishing: no token is stored in this repository.
+# One-time setup is described in docs/releasing.md.
+name: publish
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Build dashboard (bundled into the wheel)
+        run: cd frontend/dashboard && npm ci && npm run build
+      - name: Check the tag matches the package version
+        if: github.event_name == 'release'
+        run: |
+          version=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")
+          test "${GITHUB_REF_NAME#v}" = "$version" || { echo "tag $GITHUB_REF_NAME != version $version"; exit 1; }
+      - name: Build
+        run: pip install build twine && python -m build && twine check --strict dist/*
+      - name: Check the wheel installs and contains the dashboard
+        run: |
+          python -m zipfile -l dist/*.whl | grep -q "tunely/server/static/index.html"
+          python -m venv /tmp/v && /tmp/v/bin/pip install dist/*.whl && /tmp/v/bin/tunely version
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

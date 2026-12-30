@@ -132,7 +132,7 @@ def stop():
 @app.command()
 def status():
     """Show whether the server is running and list recent experiments."""
-    from .store import Store
+    from .storage.store import Store
 
     pid = _running_pid()
     if pid:

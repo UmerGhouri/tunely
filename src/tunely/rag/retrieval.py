@@ -161,9 +161,9 @@ def load_reranker(name: str) -> Reranker:
             return [len(q & set(tokenize(t))) / (len(q) or 1) for t in texts]
 
         return overlap
-    from sentence_transformers import CrossEncoder
-
     import threading
+
+    from sentence_transformers import CrossEncoder
 
     model = CrossEncoder(name, device=_device())
     lock = threading.Lock()  # one model shared by every config that uses it

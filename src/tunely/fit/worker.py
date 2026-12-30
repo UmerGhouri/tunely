@@ -55,7 +55,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from .. import settings
-from ..worker import ChunkResult, TaskCancelled, TaskContext, Worker
+from ..core.worker import ChunkResult, TaskCancelled, TaskContext, Worker
 from .rewards import get_rewards
 
 log = logging.getLogger("tunely")

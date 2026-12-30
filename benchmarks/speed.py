@@ -28,8 +28,8 @@ import time
 from pathlib import Path
 
 from tunely import AutoPilot, Experiment, Goal, GridSearch
-from tunely.simulated import SimulatedWorker
-from tunely.store import Store
+from tunely.runtime.simulated import SimulatedWorker
+from tunely.storage.store import Store
 
 
 def simulated_configs(n: int):

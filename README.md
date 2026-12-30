@@ -10,11 +10,14 @@ while it trains. An automation agent prunes losers and explores around winners, 
 time and spend limits.
 
 ```bash
-pip install "tunely[rag,tracking] @ git+https://github.com/ayeshashafqat-netizen/tunely"   # RAG on CPU
-pip install "tunely[all] @ git+https://github.com/ayeshashafqat-netizen/tunely"            # + fine-tuning, multi-GPU
-tunely start                                                                  # server + dashboard
-tunely doctor                                                                 # check this machine
+pip install "tunely-ai[rag,tracking]"     # RAG on CPU
+pip install "tunely-ai[all]"              # + fine-tuning, multi-GPU
+tunely start                              # server + dashboard
+tunely doctor                             # check this machine
 ```
+
+The package is named `tunely-ai` on PyPI, but you still `import tunely`. To install the latest code from GitHub instead,
+use `pip install "tunely-ai[rag] @ git+https://github.com/ayeshashafqat-netizen/tunely"`.
 
 ```python
 from tunely import Experiment, GridSearch, Budget, AutoPilot, Goal
@@ -106,12 +109,52 @@ notebook ─► Experiment API ─► Engine (in the notebook process)
 The engine runs where your code is, so datasets and metric functions never need to be serialised. The
 server only reads state and queues IC Ops commands, so either side can restart on its own.
 
+## Project layout
+
+```
+src/tunely/              Python package (public API in __init__.py)
+├── core/                engine, scheduler, agent, budget, metrics, search spaces
+├── storage/             SQLite state and MLflow tracking
+├── runtime/             multi-GPU Ray pool, simulated worker
+├── rag/  fit/  integrations/             RAG, fine-tuning and LangChain workers
+├── cli.py  notebook.py  demo.py  settings.py
+└── server/              FastAPI server
+    ├── app.py           builds the app (no endpoints here)
+    ├── asgi.py          entry point for uvicorn in production
+    ├── config.py        settings from environment variables
+    ├── deps.py          shared dependencies (store, experiment lookup)
+    ├── schemas.py       request bodies
+    ├── services.py      logic behind the endpoints
+    └── routers/         health, experiments, ops, insights, dashboard
+frontend/dashboard/      React dashboard (built into src/tunely/server/static)
+frontend/website/        landing page
+deploy/                  Docker, nginx and VPS deployment
+docs/  notebooks/  tests/  benchmarks/
+```
+
+New to the code? Read the [developer guide](docs/development.md).
+
+## Run with Docker
+
+```bash
+cp deploy/.env.example deploy/.env      # set DASHBOARD_PASSWORD
+docker compose -f deploy/docker-compose.yml up -d --build
+```
+
+Website on port 80, dashboard on port 8851. See [deploy/README.md](deploy/README.md) for the demo,
+running your own experiments in containers, and deploying to a VPS.
+
+**Setting it up on the shared machine?** Follow [INSTALL.md](INSTALL.md): step-by-step install for Linux and
+Windows, daily operation, backups and ownership.
+
+**Publishing a new version to PyPI?** Follow [docs/releasing.md](docs/releasing.md).
+
 ## Development
 
 ```bash
 python -m venv .venv && .venv/Scripts/pip install -e ".[dev,rag,tracking]"   # Windows (bin/ on Linux/macOS)
 pytest
-cd dashboard && npm install && npm run build      # builds into src/tunely/server/static
+cd frontend/dashboard && npm install && npm run build   # builds into src/tunely/server/static
 mkdocs serve                                      # docs
 ```
 

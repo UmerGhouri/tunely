@@ -190,19 +190,19 @@ import torch; print(torch.cuda.get_device_name(0) if torch.cuda.is_available() e
 
 sft = [
     md(f"""
-# Tunely tutorial 2 — SFT: 8 LoRA configs sharing one T4
+# Tunely tutorial 2 — SFT: 4 LoRA configs sharing one T4
 
 {badge("02_sft.ipynb")}
 
-Eight supervised fine-tuning configs (learning rate × LoRA rank × scheduler) train side by side on one
-free Colab T4. The base model is loaded **once**; each config is its own LoRA adapter in that model, and
+Four supervised fine-tuning configs (learning rate × LoRA rank) train side by side on one free Colab T4,
+in about 5 minutes. The base model is loaded **once**; each config is its own LoRA adapter in that model, and
 configs take turns chunk by chunk, so after every chunk you can compare them, stop the weak ones and
 clone the strong ones.
 """),
     SETUP_FIT,
     code("""
 from tunely.fit import load_sft
-train, evals = load_sft("trl-lib/Capybara", n_train=480, n_eval=32)
+train, evals = load_sft("trl-lib/Capybara", n_train=240, n_eval=32)
 len(train), len(evals)
 """),
     code("""
@@ -212,17 +212,17 @@ configs = GridSearch({
     "base_model": "HuggingFaceTB/SmolLM2-135M-Instruct",
     "lora": {"r": [8, 32], "alpha": 32, "target_modules": "all-linear"},
     "lr": [5e-5, 2e-4],
-    "lr_scheduler": ["cosine", "constant"],
+    "lr_scheduler": "constant",
     "batch_size": 8, "max_seq_len": 512,
 })
-len(configs)
+len(configs)   # 2 ranks x 2 learning rates = 4. Add values to a list for more configs (each adds ~1 min).
 """),
     code("""
 from tunely import Experiment, AutoPilot, Goal, Budget
 exp = Experiment("sft-smollm2")
-handle = exp.run_fit(configs, train, evals, num_chunks=6,
-                     budget=Budget(max_minutes=40),
-                     automation=AutoPilot([Goal("eval_loss", "min")], min_chunks=2, max_new_runs=4),
+handle = exp.run_fit(configs, train, evals, num_chunks=4,
+                     budget=Budget(max_minutes=15),
+                     automation=AutoPilot([Goal("eval_loss", "min")], min_chunks=2, max_new_runs=2),
                      background=True)
 """),
     PANEL_MD,
@@ -262,24 +262,24 @@ chosen answer over the rejected one more than the base model does.
     SETUP_FIT,
     code("""
 from tunely.fit import load_dpo
-train, evals = load_dpo("trl-lib/ultrafeedback_binarized", n_train=320, n_eval=48)
+train, evals = load_dpo("trl-lib/ultrafeedback_binarized", n_train=240, n_eval=48)
 """),
     code("""
 from tunely import GridSearch
 configs = GridSearch({
     "trainer": "dpo",
     "base_model": "HuggingFaceTB/SmolLM2-135M-Instruct",
-    "beta": [0.05, 0.1, 0.3],
+    "beta": [0.1, 0.3],
     "lr": [5e-6, 2e-5],
     "lora": {"r": 16, "alpha": 32},
     "batch_size": 4, "grad_accum": 2, "max_seq_len": 512,
 })
-len(configs)
+len(configs)   # 2 betas x 2 learning rates = 4
 """),
     code("""
 from tunely import Experiment, AutoPilot, Goal, Budget
 exp = Experiment("dpo-smollm2")
-handle = exp.run_fit(configs, train, evals, num_chunks=4, budget=Budget(max_minutes=40),
+handle = exp.run_fit(configs, train, evals, num_chunks=4, budget=Budget(max_minutes=15),
                      automation=AutoPilot([Goal("reward_accuracy"), Goal("reward_margin")], min_chunks=2),
                      background=True)
 """),
@@ -310,7 +310,7 @@ problems after every chunk.
     SETUP_FIT,
     code("""
 from tunely.fit import load_gsm8k
-train, evals = load_gsm8k(n_train=96, n_eval=48)
+train, evals = load_gsm8k(n_train=64, n_eval=32)
 train[0]
 """),
     code("""
@@ -324,12 +324,12 @@ configs = GridSearch({
     "lora": {"r": 16, "alpha": 32},
     "batch_size": 8, "max_completion_length": 160, "max_seq_len": 256,
 })
-len(configs)
+len(configs)   # 2 learning rates x 2 generation counts = 4
 """),
     code("""
 from tunely import Experiment, AutoPilot, Goal, Budget
 exp = Experiment("grpo-gsm8k")
-handle = exp.run_fit(configs, train, evals, num_chunks=3, budget=Budget(max_minutes=50),
+handle = exp.run_fit(configs, train, evals, num_chunks=3, budget=Budget(max_minutes=25),
                      worker_options={"grpo_eval_max_tokens": 160},
                      automation=AutoPilot([Goal("eval_gsm8k_correct")], min_chunks=2, explore=False),
                      background=True)

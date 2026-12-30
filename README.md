@@ -73,7 +73,7 @@ cut at the deadline. Models without a known price are refused under a spend limi
 | Notebook | What it shows |
 |---|---|
 | [01 RAG on FiQA](notebooks/01_rag_fiqa.ipynb) | 100+ RAG pipelines, live steering, agent, Pareto view (CPU) |
-| [02 SFT](notebooks/02_sft.ipynb) | 8 LoRA configs sharing one T4 |
+| [02 SFT](notebooks/02_sft.ipynb) | 4 LoRA configs sharing one T4 (about 5 minutes) |
 | [03 DPO](notebooks/03_dpo.ipynb) | Preference tuning, warm start from SFT |
 | [04 GRPO on GSM8K](notebooks/04_grpo_gsm8k.ipynb) | RL with verifiable rewards on maths problems |
 | [05 Local model on a GPU](notebooks/05_local_model_gpu.ipynb) | RAG with Qwen2.5-0.5B on the Colab GPU, own prompt and metric, $0 |

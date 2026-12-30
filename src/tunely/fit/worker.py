@@ -376,7 +376,9 @@ class FitWorker(Worker):
             _move_optimizer_state(st.optimizer, self.device)
 
         trainer_kind = cfg.get("trainer", "sft")
+        _quiet_datasets()
         trainer = self._build_trainer(trainer_kind, base, st, rows, steps, ctx)
+        _quiet(trainer)
         t0 = time.perf_counter()
         try:
             trainer.train()
@@ -590,6 +592,30 @@ def _grpo_batch(cfg: dict) -> int:
     """Completions per device batch: a multiple of num_generations."""
     gens = int(cfg.get("num_generations", 4))
     return max(gens, int(cfg.get("batch_size", gens)) // gens * gens)
+
+
+def _quiet(trainer) -> None:
+    """Stop the trainer printing a loss line every step; Tunely prints one summary line per chunk.
+
+    Logging itself stays on, because the per-chunk metrics are read from ``trainer.state.log_history``.
+    """
+    try:
+        from transformers.trainer_callback import PrinterCallback, ProgressCallback
+
+        trainer.remove_callback(PrinterCallback)
+        trainer.remove_callback(ProgressCallback)
+    except Exception:  # noqa: BLE001 - cosmetic only
+        pass
+
+
+def _quiet_datasets() -> None:
+    """Hide the datasets library's tokenizing progress bars, which the trainers print for every chunk."""
+    try:
+        import datasets
+
+        datasets.disable_progress_bars()
+    except Exception:  # noqa: BLE001 - cosmetic only
+        pass
 
 
 def _native_bf16() -> bool:

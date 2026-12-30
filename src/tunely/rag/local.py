@@ -100,6 +100,8 @@ class LocalModel:
                        "float32": torch.float32}.get(dtype, "auto")
         if torch_dtype == "auto" and self._device == "cpu":
             torch_dtype = torch.float32
+        elif torch_dtype == "auto" and torch.cuda.get_device_capability()[0] < 8:
+            torch_dtype = torch.float16  # no native bf16 (e.g. T4): emulated bf16 is very slow
         self._tok = AutoTokenizer.from_pretrained(self.name)
         if self._tok.pad_token is None:
             self._tok.pad_token = self._tok.eos_token

@@ -235,6 +235,8 @@ import os
 from peft import PeftModel
 from transformers import AutoModelForCausalLM, AutoTokenizer
 best = results.best()
+if best is None:
+    raise SystemExit("No run finished, so there is no winner to load. Scroll up to the first error above.")
 path = os.path.expanduser(f"~/.tunely/checkpoints/exp-{results.experiment_id}/run-{best['run_id']}")
 tok = AutoTokenizer.from_pretrained(best["config"]["base_model"])
 model = PeftModel.from_pretrained(AutoModelForCausalLM.from_pretrained(best["config"]["base_model"]), path)

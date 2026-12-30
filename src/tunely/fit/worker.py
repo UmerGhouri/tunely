@@ -428,10 +428,11 @@ class FitWorker(Worker):
             use_cpu=self.device == "cpu",
         )
         if self.device == "cuda":
-            import torch
-
-            common["bf16"] = torch.cuda.is_bf16_supported()
-            common["fp16"] = not common["bf16"]
+            # bf16 mixed precision only on GPUs with native bf16 (Ampere or newer). Older GPUs such as the
+            # T4 train in fp32: TRL's loss kernels need fp16/bf16 matmuls with fp32 output there, which
+            # they do not support.
+            common["bf16"] = _native_bf16()
+            common["fp16"] = False
         max_len = int(cfg.get("max_seq_len", 512))
         ds = Dataset.from_list(rows)
 
@@ -591,12 +592,22 @@ def _grpo_batch(cfg: dict) -> int:
     return max(gens, int(cfg.get("batch_size", gens)) // gens * gens)
 
 
-def _dtype():
+def _native_bf16() -> bool:
+    """True on GPUs with hardware bf16 (compute capability 8.0+, e.g. A100, L4, RTX 30xx).
+
+    ``torch.cuda.is_bf16_supported()`` also returns True for emulated bf16 on older GPUs such as the T4,
+    where bf16 training fails or is very slow, so the compute capability is checked directly.
+    """
     import torch
 
-    if torch.cuda.is_available() and torch.cuda.is_bf16_supported():
-        return torch.bfloat16
-    return torch.float16
+    return torch.cuda.is_available() and torch.cuda.get_device_capability()[0] >= 8
+
+
+def _dtype():
+    """Weights dtype on the GPU: bf16 where the hardware supports it, otherwise fp32."""
+    import torch
+
+    return torch.bfloat16 if _native_bf16() else torch.float32
 
 
 def _make_config(cls, common: dict, specific: dict, user: dict | None):

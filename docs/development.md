@@ -6,7 +6,7 @@ each other, and how to run, test and change them.
 ## Setup
 
 ```bash
-git clone https://github.com/ayeshashafqat-netizen/tunely.git && cd tunely
+git clone https://github.com/UmerGhouri/tunely.git && cd tunely
 python -m venv .venv
 .venv/Scripts/pip install -e ".[dev,rag,tracking]"     # Windows; use .venv/bin/pip on Linux/macOS
 pytest                                                  # about 50 tests, under a minute, no GPU or keys
@@ -23,7 +23,7 @@ npm run build                                           # writes src/tunely/serv
 ```
 
 Prefer containers? `docker compose -f deploy/docker-compose.yml up -d --build` (see
-[deploy/README.md](https://github.com/ayeshashafqat-netizen/tunely/blob/main/deploy/README.md)).
+[deploy/README.md](https://github.com/UmerGhouri/tunely/blob/main/deploy/README.md)).
 
 ## Repository map
 

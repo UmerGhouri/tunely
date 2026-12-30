@@ -17,7 +17,7 @@ tunely doctor                             # check this machine
 ```
 
 The package is named `tunely-ai` on PyPI, but you still `import tunely`. To install the latest code from GitHub instead,
-use `pip install "tunely-ai[rag] @ git+https://github.com/ayeshashafqat-netizen/tunely"`.
+use `pip install "tunely-ai[rag] @ git+https://github.com/UmerGhouri/tunely"`.
 
 ```python
 from tunely import Experiment, GridSearch, Budget, AutoPilot, Goal

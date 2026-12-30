@@ -79,7 +79,7 @@ in Colab.
    ```
 3. **Get the code and configure it:**
    ```bash
-   git clone https://github.com/ayeshashafqat-netizen/tunely.git && cd tunely
+   git clone https://github.com/UmerGhouri/tunely.git && cd tunely
    cp deploy/.env.example deploy/.env && nano deploy/.env     # set a strong DASHBOARD_PASSWORD
    ```
 4. **Open the firewall** for SSH and the two ports (also check the firewall in hPanel):

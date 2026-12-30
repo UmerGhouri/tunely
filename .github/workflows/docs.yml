@@ -1,5 +1,5 @@
 name: docs
-# Publishes docs/ as a website at https://ayeshashafqat-netizen.github.io/tunely/
+# Publishes docs/ as a website at https://umerghouri.github.io/tunely/
 # (MkDocs Material, pushed to the gh-pages branch). Runs when the docs change.
 on:
   push:

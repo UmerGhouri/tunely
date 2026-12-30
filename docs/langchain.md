@@ -6,7 +6,7 @@ running estimates with ranges, Interactive Control, automation agent and hard ti
 the built-in RAG pipeline.
 
 ```bash
-pip install "tunely-ai[langchain] @ git+https://github.com/ayeshashafqat-netizen/tunely"
+pip install "tunely-ai[langchain] @ git+https://github.com/UmerGhouri/tunely"
 ```
 
 ## Example
@@ -106,5 +106,5 @@ metered: calls LangChain does not report as LLM calls, such as embedding API cal
 vector store, and tools that spend money on their own. Leave a margin for those, or build vector stores
 before the experiment.
 
-[Tutorial 6](https://github.com/ayeshashafqat-netizen/tunely/blob/main/notebooks/06_langchain.ipynb)
+[Tutorial 6](https://github.com/UmerGhouri/tunely/blob/main/notebooks/06_langchain.ipynb)
 runs this end to end on FiQA in Colab.

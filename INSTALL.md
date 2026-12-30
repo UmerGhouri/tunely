@@ -39,7 +39,7 @@ Ask an existing owner for anything you don't have yet.
 | What | Why | How to get it |
 |---|---|---|
 | Login to the shared machine (SSH or Remote Desktop) | To install and update Tunely | Machine admin creates a user for you |
-| GitHub access to `ayeshashafqat-netizen/tunely` | To pull updates and publish releases | Owner adds you under **Settings → Collaborators** |
+| GitHub access to `UmerGhouri/tunely` | To pull updates and publish releases | Owner adds you under **Settings → Collaborators** |
 | The `deploy/.env` file contents | Dashboard password and API keys | An owner shares it privately (never by email or chat in plain text; use a password manager) |
 | PyPI owner role on `tunely-ai` (only if you publish releases) | To manage the PyPI package | Owner invites you on PyPI under **Manage → Collaborators** |
 
@@ -64,7 +64,7 @@ sudo systemctl enable --now docker
 
 # 3. Get the code (into /opt so it does not belong to one person's home folder)
 sudo mkdir -p /opt/tunely && sudo chown $USER /opt/tunely
-git clone https://github.com/ayeshashafqat-netizen/tunely.git /opt/tunely
+git clone https://github.com/UmerGhouri/tunely.git /opt/tunely
 cd /opt/tunely
 
 # 4. Create the settings file and set a strong password
@@ -88,7 +88,7 @@ docker compose -f deploy/docker-compose.yml up -d --build
 3. Open **PowerShell** and run:
 
    ```powershell
-   git clone https://github.com/ayeshashafqat-netizen/tunely.git C:\tunely
+   git clone https://github.com/UmerGhouri/tunely.git C:\tunely
    cd C:\tunely
    Copy-Item deploy\.env.example deploy\.env
    notepad deploy\.env       # change DASHBOARD_PASSWORD; if port 80 is busy, set WEBSITE_PORT=8088
@@ -378,7 +378,7 @@ tunely init                                # copies the 6 tutorial notebooks int
 ```
 
 Until the first version is on PyPI, install from GitHub instead:
-`pip install "tunely-ai[rag,tracking] @ git+https://github.com/ayeshashafqat-netizen/tunely"`.
+`pip install "tunely-ai[rag,tracking] @ git+https://github.com/UmerGhouri/tunely"`.
 
 In **Google Colab**, run `!pip install -q "tunely-ai[all]"` in the first cell, choose
 **Runtime → Change runtime type → GPU**, and open any notebook from the `notebooks/` folder.
@@ -391,7 +391,7 @@ Keep this table up to date whenever owners change. Fill in names, not passwords.
 
 | Item | Where it lives | Current owners |
 |---|---|---|
-| Source code | GitHub `ayeshashafqat-netizen/tunely` | _fill in_ |
+| Source code | GitHub `UmerGhouri/tunely` | _fill in_ |
 | Python package `tunely-ai` | <https://pypi.org/project/tunely-ai/> | _fill in_ |
 | Marketing website | Vercel project `tunely`: <https://tunely-wine.vercel.app> | _fill in_ |
 | Shared machine | _IP address or domain_ | _fill in_ |

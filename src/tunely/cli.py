@@ -167,7 +167,7 @@ def demo(
 
 TUTORIALS = ["01_rag_fiqa.ipynb", "02_sft.ipynb", "03_dpo.ipynb", "04_grpo_gsm8k.ipynb",
              "05_local_model_gpu.ipynb", "06_langchain.ipynb"]
-RAW = "https://raw.githubusercontent.com/ayeshashafqat-netizen/tunely/main/notebooks/"
+RAW = "https://raw.githubusercontent.com/UmerGhouri/tunely/main/notebooks/"
 
 
 def _tutorial_source() -> Path | None:

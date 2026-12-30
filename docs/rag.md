@@ -50,7 +50,7 @@ The model is loaded once per experiment and shared by every config that names th
 settings (it appears as `generator_model` under shared work). Each chunk's questions go to it in one batch.
 Local models cost $0 against `max_cost_usd`; `max_minutes` still applies. Install with
 `pip install "tunely-ai[rag,local]"`, plus `pip install vllm` on a GPU machine for speed.
-[Tutorial 5](https://github.com/ayeshashafqat-netizen/tunely/blob/main/notebooks/05_local_model_gpu.ipynb)
+[Tutorial 5](https://github.com/UmerGhouri/tunely/blob/main/notebooks/05_local_model_gpu.ipynb)
 runs this on a free Colab T4.
 
 ## Your own prompt

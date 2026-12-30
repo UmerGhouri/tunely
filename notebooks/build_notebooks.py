@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-REPO = "https://github.com/ayeshashafqat-netizen/tunely"
+REPO = "https://github.com/UmerGhouri/tunely"
 HERE = Path(__file__).parent
 
 
@@ -622,7 +622,7 @@ for entry in results.audit_log():
     md("""
 **Use it on your app:** replace the building blocks with your own, put the settings you want to compare
 into the config, and pass your own questions as `[{"question": ..., "answer": ..., "relevant": [...]}]`.
-See the [LangChain guide](https://ayeshashafqat-netizen.github.io/tunely/langchain/).
+See the [LangChain guide](https://umerghouri.github.io/tunely/langchain/).
 """),
 ]
 

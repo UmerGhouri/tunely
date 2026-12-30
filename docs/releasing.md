@@ -41,7 +41,7 @@ password or token is stored anywhere; PyPI trusts this repository's workflow dir
     | Field | Value |
     |---|---|
     | PyPI Project Name | `tunely-ai` |
-    | Owner | `ayeshashafqat-netizen` |
+    | Owner | `UmerGhouri` |
     | Repository name | `tunely` |
     | Workflow name | `publish.yml` |
     | Environment name | `pypi` |
@@ -60,7 +60,7 @@ If the repository moves to another GitHub account or organization, update **Owne
 ### 4. Make sure the code is on GitHub
 
 The workflow file `.github/workflows/publish.yml` must be on the `main` branch on GitHub. Check that it is
-listed at `https://github.com/ayeshashafqat-netizen/tunely/tree/main/.github/workflows`.
+listed at `https://github.com/UmerGhouri/tunely/tree/main/.github/workflows`.
 
 ---
 

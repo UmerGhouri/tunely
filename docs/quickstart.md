@@ -1,7 +1,7 @@
 # Quickstart
 
 ```bash
-pip install "tunely-ai[rag,tracking] @ git+https://github.com/ayeshashafqat-netizen/tunely"
+pip install "tunely-ai[rag,tracking] @ git+https://github.com/UmerGhouri/tunely"
 tunely start            # dashboard at http://localhost:8851 (add --detach to run in the background)
 tunely demo             # in a second terminal: a simulated sweep of 64 setups (from 162 options), no keys needed
 tunely doctor           # checks Python, extras, GPU, API keys (yes/no only) and the state folder

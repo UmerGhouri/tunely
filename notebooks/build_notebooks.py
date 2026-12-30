@@ -65,6 +65,7 @@ the time and spend limits.
 """),
     code(f"""
 !pip install -q "tunely-ai[rag,tracking] @ git+{REPO}"
+!pip install -q --force-reinstall --no-deps "tunely-ai @ git+{REPO}"  # always the newest Tunely, even if an older one is installed
 """),
     md("""
 ## API key
@@ -183,6 +184,7 @@ results.to_pandas().head(10)
 
 SETUP_FIT = code(f"""
 !pip install -q "tunely-ai[fit,tracking] @ git+{REPO}"
+!pip install -q --force-reinstall --no-deps "tunely-ai @ git+{REPO}"  # always the newest Tunely, even if an older one is installed
 import torch; print(torch.cuda.get_device_name(0) if torch.cuda.is_available() else "no GPU — Runtime > Change runtime type > T4")
 """)
 
@@ -363,6 +365,7 @@ everywhere, slower).
 """),
     code(f"""
 !pip install -q "tunely-ai[rag,local,notebook] @ git+{REPO}"
+!pip install -q --force-reinstall --no-deps "tunely-ai @ git+{REPO}"  # always the newest Tunely, even if an older one is installed
 # Optional, for much faster generation (takes a few minutes to install):
 # !pip install -q vllm
 """),
@@ -477,6 +480,7 @@ a key, $0 (an offline stand-in model answers).
 """),
     code(f"""
 !pip install -q "tunely-ai[rag,langchain,notebook] @ git+{REPO}" langchain-anthropic
+!pip install -q --force-reinstall --no-deps "tunely-ai @ git+{REPO}"  # always the newest Tunely, even if an older one is installed
 """),
     code("""
 import os

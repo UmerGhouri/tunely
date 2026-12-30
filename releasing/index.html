@@ -1,0 +1,1137 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Run hundreds of RAG and fine-tuning configs at once, steer them live, get the best one back.">
+      
+      
+      
+        <link rel="canonical" href="https://ayeshashafqat-netizen.github.io/tunely/releasing/">
+      
+      
+        <link rel="prev" href="../development/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Releasing - Tunely</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#publishing-to-pypi" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Tunely" class="md-header__button md-logo" aria-label="Tunely" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Tunely
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Releasing
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="amber"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="amber"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/ayeshashafqat-netizen/tunely" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Tunely" class="md-nav__button md-logo" aria-label="Tunely" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Tunely
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/ayeshashafqat-netizen/tunely" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rag/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RAG experiments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../langchain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LangChain apps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fine-tuning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fine-tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ic-ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interactive Control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../automation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Automation agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dashboard & tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../custom-workers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Custom workers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmark
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developer guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Releasing
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Releasing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#first-time-only-set-up-pypi-and-github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        First time only: set up PyPI and GitHub
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="First time only: set up PyPI and GitHub">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-create-a-pypi-account" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Create a PyPI account
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-tell-pypi-to-trust-this-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Tell PyPI to trust this repository
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-create-the-pypi-environment-on-github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Create the pypi environment on GitHub
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-make-sure-the-code-is-on-github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Make sure the code is on GitHub
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#every-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Every release
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-another-owner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add another owner
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#if-something-goes-wrong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        If something goes wrong
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="If something goes wrong">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#build-locally-to-test-without-uploading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Build locally (to test, without uploading)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#first-time-only-set-up-pypi-and-github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        First time only: set up PyPI and GitHub
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="First time only: set up PyPI and GitHub">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-create-a-pypi-account" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Create a PyPI account
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-tell-pypi-to-trust-this-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Tell PyPI to trust this repository
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-create-the-pypi-environment-on-github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Create the pypi environment on GitHub
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-make-sure-the-code-is-on-github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Make sure the code is on GitHub
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#every-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Every release
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-another-owner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add another owner
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#if-something-goes-wrong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        If something goes wrong
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="If something goes wrong">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#build-locally-to-test-without-uploading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Build locally (to test, without uploading)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="publishing-to-pypi">Publishing to PyPI<a class="headerlink" href="#publishing-to-pypi" title="Permanent link">&para;</a></h1>
+<p>Tunely is published on PyPI (the Python Package Index) as <strong><code>tunely-ai</code></strong>. The name <code>tunely</code> was already
+taken by an unrelated project. Only the install name is different: you still <code>import tunely</code> and run
+<code>tunely start</code>. Once it is published, anyone can install it with:</p>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>tunely-ai<span class="w">             </span><span class="c1"># core: engine, server, dashboard</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"tunely-ai[rag]"</span><span class="w">      </span><span class="c1"># + RAG</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"tunely-ai[all]"</span><span class="w">      </span><span class="c1"># everything</span>
+</code></pre></div>
+<p>Publishing is free. It is done by GitHub automatically: when an owner publishes a <strong>release</strong> on GitHub,
+the workflow in <code>.github/workflows/publish.yml</code> builds the package, checks it and uploads it. No PyPI
+password or token is stored anywhere; PyPI trusts this repository's workflow directly
+("trusted publishing").</p>
+<ul>
+<li><a href="#first-time-only-set-up-pypi-and-github">First time only: set up PyPI and GitHub</a></li>
+<li><a href="#every-release">Every release</a></li>
+<li><a href="#add-another-owner">Add another owner</a></li>
+<li><a href="#if-something-goes-wrong">If something goes wrong</a></li>
+</ul>
+<hr />
+<h2 id="first-time-only-set-up-pypi-and-github">First time only: set up PyPI and GitHub<a class="headerlink" href="#first-time-only-set-up-pypi-and-github" title="Permanent link">&para;</a></h2>
+<h3 id="1-create-a-pypi-account">1. Create a PyPI account<a class="headerlink" href="#1-create-a-pypi-account" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Register at <a href="https://pypi.org/account/register/">https://pypi.org/account/register/</a> and confirm the email PyPI sends you.</li>
+<li>Turn on two-factor login (required to publish): <strong>Account settings → Two factor authentication →
+   Add 2FA with authentication application</strong>. Scan the QR code with an authenticator app
+   (Google Authenticator, Microsoft Authenticator, Authy) and enter the 6-digit code.</li>
+<li>Save the <strong>recovery codes</strong> PyPI shows you somewhere safe (a password manager). You need them if you
+   lose your phone.</li>
+</ol>
+<h3 id="2-tell-pypi-to-trust-this-repository">2. Tell PyPI to trust this repository<a class="headerlink" href="#2-tell-pypi-to-trust-this-repository" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Open <a href="https://pypi.org/manage/account/publishing/">https://pypi.org/manage/account/publishing/</a>.</li>
+<li>
+<p>Under <strong>Add a new pending publisher</strong>, choose <strong>GitHub</strong> and enter exactly:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PyPI Project Name</td>
+<td><code>tunely-ai</code></td>
+</tr>
+<tr>
+<td>Owner</td>
+<td><code>ayeshashafqat-netizen</code></td>
+</tr>
+<tr>
+<td>Repository name</td>
+<td><code>tunely</code></td>
+</tr>
+<tr>
+<td>Workflow name</td>
+<td><code>publish.yml</code></td>
+</tr>
+<tr>
+<td>Environment name</td>
+<td><code>pypi</code></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Click <strong>Add</strong>. This also reserves the name <code>tunely-ai</code> for you until the first upload.</p>
+</li>
+</ol>
+<p>If the repository moves to another GitHub account or organization, update <strong>Owner</strong> here to match.</p>
+<h3 id="3-create-the-pypi-environment-on-github">3. Create the <code>pypi</code> environment on GitHub<a class="headerlink" href="#3-create-the-pypi-environment-on-github" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Open the repository on GitHub → <strong>Settings → Environments → New environment</strong>.</li>
+<li>Name it <code>pypi</code> and click <strong>Configure environment</strong>.</li>
+<li>Recommended: tick <strong>Required reviewers</strong> and add the owners. Every upload then waits until one of
+   them clicks <strong>Approve</strong>, so nothing is published by accident.</li>
+</ol>
+<h3 id="4-make-sure-the-code-is-on-github">4. Make sure the code is on GitHub<a class="headerlink" href="#4-make-sure-the-code-is-on-github" title="Permanent link">&para;</a></h3>
+<p>The workflow file <code>.github/workflows/publish.yml</code> must be on the <code>main</code> branch on GitHub. Check that it is
+listed at <code>https://github.com/ayeshashafqat-netizen/tunely/tree/main/.github/workflows</code>.</p>
+<hr />
+<h2 id="every-release">Every release<a class="headerlink" href="#every-release" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Choose the new version number.</strong> PyPI never accepts the same version twice, so every release needs
+   a new one. Use <code>MAJOR.MINOR.PATCH</code>: <code>0.1.0 → 0.1.1</code> for fixes, <code>0.1.0 → 0.2.0</code> for new features.</li>
+<li><strong>Change it in both places</strong> and make sure they match:<ul>
+<li><code>pyproject.toml</code>: <code>version = "0.1.1"</code></li>
+<li><code>src/tunely/__init__.py</code>: <code>__version__ = "0.1.1"</code></li>
+</ul>
+</li>
+<li><strong>Commit and push</strong> to <code>main</code>, and wait for the <strong>ci</strong> check on GitHub to turn green.</li>
+<li><strong>Create the release on GitHub:</strong> <strong>Releases → Draft a new release</strong>.<ul>
+<li><strong>Choose a tag:</strong> type <code>v0.1.1</code> (the letter <code>v</code> plus the version) and click <strong>Create new tag</strong>.</li>
+<li><strong>Title:</strong> <code>Tunely 0.1.1</code>.</li>
+<li><strong>Description:</strong> what changed (the <strong>Generate release notes</strong> button fills this in).</li>
+<li>Click <strong>Publish release</strong>.</li>
+</ul>
+</li>
+<li><strong>Approve the upload</strong> (if you turned on required reviewers): open the <strong>Actions</strong> tab → the
+   <strong>publish</strong> run → <strong>Review deployments</strong> → <strong>Approve and deploy</strong>.</li>
+<li><strong>Check it worked</strong>, a few minutes later:<ul>
+<li><a href="https://pypi.org/project/tunely-ai/">https://pypi.org/project/tunely-ai/</a> shows the new version.</li>
+<li>In a fresh environment: <code>pip install -U tunely-ai</code> then <code>tunely version</code> prints the new number.</li>
+</ul>
+</li>
+</ol>
+<p>You can also start the workflow by hand from <strong>Actions → publish → Run workflow</strong>, but a release is the
+normal way.</p>
+<hr />
+<h2 id="add-another-owner">Add another owner<a class="headerlink" href="#add-another-owner" title="Permanent link">&para;</a></h2>
+<p>Keep at least two owners so nobody is locked out.</p>
+<ul>
+<li><strong>PyPI:</strong> <a href="https://pypi.org/manage/project/tunely-ai/collaboration/">https://pypi.org/manage/project/tunely-ai/collaboration/</a> → invite their PyPI username with
+  the role <strong>Owner</strong>. They accept the invitation from their email. (Only possible after the first upload.)</li>
+<li><strong>GitHub:</strong> repository <strong>Settings → Collaborators → Add people</strong>. Add them to the <code>pypi</code> environment's
+  required reviewers too.</li>
+</ul>
+<p>When someone leaves, remove them in both places.</p>
+<hr />
+<h2 id="if-something-goes-wrong">If something goes wrong<a class="headerlink" href="#if-something-goes-wrong" title="Permanent link">&para;</a></h2>
+<p>The workflow's log shows the exact error: <strong>Actions</strong> tab → the failed <strong>publish</strong> run → the red step.</p>
+<table>
+<thead>
+<tr>
+<th>Error</th>
+<th>Cause and fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tag v0.1.1 != version 0.1.0</code></td>
+<td>The tag and <code>pyproject.toml</code> disagree. Fix the version, push, delete the release and its tag on GitHub, and create the release again.</td>
+</tr>
+<tr>
+<td><code>invalid-publisher</code> / <code>Trusted publishing exchange failure</code></td>
+<td>The PyPI publisher settings (step 2) don't match. Check owner, repository, <code>publish.yml</code> and environment <code>pypi</code> exactly.</td>
+</tr>
+<tr>
+<td><code>File already exists</code></td>
+<td>That version is already on PyPI. Raise the version number and release again.</td>
+</tr>
+<tr>
+<td><code>The user ... isn't allowed to upload to project</code></td>
+<td>The name is owned by another account, or your publisher is not set up for <code>tunely-ai</code>.</td>
+</tr>
+<tr>
+<td>The <strong>publish</strong> run waits and does nothing</td>
+<td>It is waiting for approval. See step 5 of "Every release".</td>
+</tr>
+<tr>
+<td>Build step fails</td>
+<td>Run the local build below to see the error on your own machine.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="build-locally-to-test-without-uploading">Build locally (to test, without uploading)<a class="headerlink" href="#build-locally-to-test-without-uploading" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>frontend/dashboard<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npm<span class="w"> </span>ci<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npm<span class="w"> </span>run<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>../..<span class="w">   </span><span class="c1"># the dashboard is bundled into the package</span>
+pip<span class="w"> </span>install<span class="w"> </span>build<span class="w"> </span>twine
+python<span class="w"> </span>-m<span class="w"> </span>build<span class="w">                 </span><span class="c1"># writes dist/tunely_ai-&lt;version&gt;-py3-none-any.whl and .tar.gz</span>
+twine<span class="w"> </span>check<span class="w"> </span>--strict<span class="w"> </span>dist/*<span class="w">     </span><span class="c1"># the same check PyPI does</span>
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

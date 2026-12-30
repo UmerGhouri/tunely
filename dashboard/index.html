@@ -608,6 +608,60 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developer guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../releasing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Releasing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -682,13 +736,13 @@ lighter version inside the notebook itself (leaderboard, spend and time, IC Ops 
 </ul>
 <p>The REST API behind it is documented at <code>/docs</code> (OpenAPI).</p>
 <h2 id="mlflow">MLflow<a class="headerlink" href="#mlflow" title="Permanent link">&para;</a></h2>
-<p>When <code>mlflow</code> is installed (<code>tunely[tracking]</code>), Tunely mirrors everything to it:</p>
+<p>When <code>mlflow</code> is installed (<code>tunely-ai[tracking]</code>), Tunely mirrors everything to it:</p>
 <ul>
 <li>every experiment becomes an MLflow experiment;</li>
 <li>every run becomes an MLflow run, with the flattened config as params;</li>
 <li>every running estimate (mean, <code>_lo</code>, <code>_hi</code>) becomes a metric, with <code>step</code> set to the chunk number.</li>
 </ul>
-<p><code>tunely[tracking]</code> installs <code>mlflow-skinny</code>, which records runs but has no web UI. To browse them, install
+<p><code>tunely-ai[tracking]</code> installs <code>mlflow-skinny</code>, which records runs but has no web UI. To browse them, install
 the full package and point it at Tunely's folder. MLflow 3.x needs <code>MLFLOW_ALLOW_FILE_STORE=true</code> to open a
 folder store:</p>
 <div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>mlflow

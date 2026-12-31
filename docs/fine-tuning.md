@@ -50,6 +50,10 @@ results = Experiment("sft").run_fit(configs, train, evals, num_chunks=6, epochs=
 
 Add your own with `FitWorker(eval_fn=lambda model, tokenizer, eval_rows, config: {"name": [values]})`.
 
+Eval metrics (including your own from `eval_fn`) are measured on the same eval set after every chunk, so
+each chunk's result **replaces** the previous one: the leaderboard shows the current model's score, and the
+95% range reflects the size of the eval set. Training metrics such as `train_loss` are averaged over chunks.
+
 GRPO rewards are referenced by name so configs stay JSON. Built in: `gsm8k_correct`, `gsm8k_format` and
 `length_penalty`. Register more with `tunely.fit.register_reward("name")`.
 

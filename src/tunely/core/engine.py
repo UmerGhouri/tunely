@@ -388,7 +388,7 @@ class Engine:
                         f"run #{task.run_id} reported ${extra:.4f} not reserved through ctx.budget; "
                         "use ctx.budget.metered(...) so spend limits can be guaranteed", run_id=task.run_id)
         run_stats = self.store.run_stats(task.run_id)
-        run_stats.add_chunk(result.values, cost, seconds, result.samples)
+        run_stats.add_chunk(result.values, cost, seconds, result.samples, latest=result.latest)
         estimates = run_stats.estimates(self.population)
         final = task.position + 1 >= self.total_positions
         self.store.record_chunk(

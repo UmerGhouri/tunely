@@ -61,6 +61,10 @@ class ChunkResult:
     samples: int
     cost_usd: float = 0.0
     info: dict = field(default_factory=dict)
+    #: metrics measured on the same held-out set after every chunk (e.g. a fine-tuning eval). Their
+    #: values replace the run's earlier ones instead of being pooled with them, because they describe
+    #: the run's current state, not new samples.
+    latest: set[str] = field(default_factory=set)
 
 
 class Worker:

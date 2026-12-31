@@ -17,6 +17,11 @@ Confidence ranges:
 Scalar metrics (e.g. a training loss logged once per chunk) can be reported
 as ``n=1`` samples; their "estimate" is then the mean over chunks, and
 ``last`` holds the most recent value.
+
+"Latest" metrics (``ChunkResult.latest``) are re-measured on the same held-out set
+after every chunk, as in fine-tuning. Each chunk replaces their stats rather than
+adding to them, and no finite population correction applies: the estimate and its
+range describe the run's current model on that held-out set.
 """
 
 from __future__ import annotations
@@ -35,6 +40,7 @@ class MetricStats:
     total_sq: float = 0.0
     binary: bool = True
     last: float | None = None
+    latest: bool = False
 
     def add(self, values: Iterable[float]) -> None:
         for v in values:
@@ -61,7 +67,7 @@ class MetricStats:
 
     @classmethod
     def from_dict(cls, d: Mapping) -> "MetricStats":
-        return cls(**{k: d[k] for k in ("n", "total", "total_sq", "binary", "last") if k in d})
+        return cls(**{k: d[k] for k in ("n", "total", "total_sq", "binary", "last", "latest") if k in d})
 
     # ------------------------------------------------------------------ estimate
 
@@ -72,7 +78,7 @@ class MetricStats:
             return {"mean": None, "lo": None, "hi": None, "n": 0, "last": None}
         mean = self.total / n
         fpc = 1.0
-        if population and population > 1 and n <= population:
+        if population and population > 1 and n <= population and not self.latest:
             fpc = math.sqrt(max(0.0, (population - n) / (population - 1)))
 
         if self.binary:
@@ -109,8 +115,12 @@ class RunStats:
     seconds: float = 0.0
     samples: int = 0
 
-    def add_chunk(self, values: Mapping[str, Iterable[float]], cost: float, seconds: float, samples: int):
+    def add_chunk(self, values: Mapping[str, Iterable[float]], cost: float, seconds: float, samples: int,
+                  latest: Iterable[str] = ()):
+        latest = set(latest)
         for name, vals in values.items():
+            if name in latest:
+                self.metrics[name] = MetricStats(latest=True)  # replaces the previous chunk's measurement
             self.metrics.setdefault(name, MetricStats()).add(vals)
         self.cost += cost
         self.seconds += seconds

@@ -398,17 +398,21 @@ class FitWorker(Worker):
                             "rewards/margins": "train_reward_margin"}[key]
                     values.setdefault(name, []).append(float(entry[key]))
         del trainer
+        latest: set[str] = set()  # eval metrics: the same held-out set every chunk, so the newest replaces
         if self.eval_dataset and (ctx.position % self.eval_every == 0 or ctx.is_last):
             ctx.check()
-            values.update(self._evaluate(trainer_kind, base, st))
+            evals = self._evaluate(trainer_kind, base, st)
+            values.update(evals)
+            latest.update(evals)
         if self.eval_fn is not None:
             extra = self.eval_fn(base.model, base.tokenizer, self.eval_dataset, cfg) or {}
             values.update({k: [float(x) for x in (v if isinstance(v, (list, tuple)) else [v])]
                            for k, v in extra.items()})
+            latest.update(extra)
         if self.offload_optimizer and self.device != "cpu":
             _move_optimizer_state(st.optimizer, "cpu")
         values.setdefault("train_seconds", []).append(train_s)
-        return ChunkResult(values=values, samples=len(rows),
+        return ChunkResult(values=values, samples=len(rows), latest=latest,
                            info={"steps": steps, "steps_done": st.steps_done, "adapter": st.adapter})
 
     def _build_trainer(self, kind: str, base: _Base, st: _Run, rows: list[dict], steps: int, ctx: TaskContext):

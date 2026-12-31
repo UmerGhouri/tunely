@@ -262,7 +262,7 @@ chosen answer over the rejected one more than the base model does.
     SETUP_FIT,
     code("""
 from tunely.fit import load_dpo
-train, evals = load_dpo("trl-lib/ultrafeedback_binarized", n_train=240, n_eval=48)
+train, evals = load_dpo("trl-lib/ultrafeedback_binarized", n_train=240, n_eval=32)
 """),
     code("""
 from tunely import GridSearch

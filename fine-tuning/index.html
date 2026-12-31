@@ -828,6 +828,9 @@
 </tbody>
 </table>
 <p>Add your own with <code>FitWorker(eval_fn=lambda model, tokenizer, eval_rows, config: {"name": [values]})</code>.</p>
+<p>Eval metrics (including your own from <code>eval_fn</code>) are measured on the same eval set after every chunk, so
+each chunk's result <strong>replaces</strong> the previous one: the leaderboard shows the current model's score, and the
+95% range reflects the size of the eval set. Training metrics such as <code>train_loss</code> are averaged over chunks.</p>
 <p>GRPO rewards are referenced by name so configs stay JSON. Built in: <code>gsm8k_correct</code>, <code>gsm8k_format</code> and
 <code>length_penalty</code>. Register more with <code>tunely.fit.register_reward("name")</code>.</p>
 <div class="admonition note">

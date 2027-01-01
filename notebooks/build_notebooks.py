@@ -303,14 +303,16 @@ grpo = [
 {badge("04_grpo_gsm8k.ipynb")}
 
 Group Relative Policy Optimisation: the model samples several answers per problem and is rewarded for
-correct final answers (`gsm8k_correct`) in the right format (`gsm8k_format`). We compare learning rate,
-number of generations and LoRA rank on a free T4 with a 0.5B model. Eval = greedy accuracy on held-out
-problems after every chunk.
+correct final answers (`gsm8k_correct`) in the right format (`gsm8k_format`). We compare three learning
+rates on a free T4 with a 0.5B model. Eval = greedy accuracy on held-out problems after every chunk.
+
+GRPO is the slowest trainer, because the model writes several answers to every problem while it trains:
+expect about 20–25 minutes.
 """),
     SETUP_FIT,
     code("""
 from tunely.fit import load_gsm8k
-train, evals = load_gsm8k(n_train=64, n_eval=32)
+train, evals = load_gsm8k(n_train=48, n_eval=24)
 train[0]
 """),
     code("""
@@ -319,17 +321,17 @@ configs = GridSearch({
     "trainer": "grpo",
     "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
     "reward_funcs": [["gsm8k_correct", "gsm8k_format"]],
-    "lr": [5e-6, 2e-5],
-    "num_generations": [4, 8],
+    "lr": [5e-6, 2e-5, 5e-5],
+    "num_generations": 4,   # answers written per problem; 8 is ~70% slower
     "lora": {"r": 16, "alpha": 32},
     "batch_size": 8, "max_completion_length": 160, "max_seq_len": 256,
 })
-len(configs)   # 2 learning rates x 2 generation counts = 4
+len(configs)   # 3 learning rates = 3
 """),
     code("""
 from tunely import Experiment, AutoPilot, Goal, Budget
 exp = Experiment("grpo-gsm8k")
-handle = exp.run_fit(configs, train, evals, num_chunks=3, budget=Budget(max_minutes=25),
+handle = exp.run_fit(configs, train, evals, num_chunks=3, budget=Budget(max_minutes=30),
                      worker_options={"grpo_eval_max_tokens": 160},
                      automation=AutoPilot([Goal("eval_gsm8k_correct")], min_chunks=2, explore=False),
                      background=True)
